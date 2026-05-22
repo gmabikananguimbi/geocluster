@@ -1,0 +1,10 @@
+---
+- name: Install Patroni
+  hosts: db_nodes
+  become: yes
+
+  tasks:
+    - name: Install Patroni
+      apt:
+        name: patroni
+        state: present

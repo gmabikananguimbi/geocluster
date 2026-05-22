@@ -1,0 +1,11 @@
+---
+- name: Install etcd (simulated / cluster dependency)
+  hosts: db_nodes
+  become: yes
+
+  tasks:
+    - name: Install curl (dependency for cluster tools)
+      apt:
+        name: curl
+        state: present
+        update_cache: yes

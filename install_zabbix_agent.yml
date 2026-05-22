@@ -1,0 +1,10 @@
+---
+- name: Install Zabbix agent
+  hosts: db_nodes
+  become: yes
+
+  tasks:
+    - name: Install agent
+      apt:
+        name: zabbix-agent
+        state: present
